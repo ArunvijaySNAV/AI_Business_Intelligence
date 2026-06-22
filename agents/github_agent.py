@@ -1,13 +1,20 @@
 import requests
 from github import Github, Auth
-from crewai import Crew, Task, Agent
-from crewai import LLM
-from dotenv import load_dotenv
+from LLM_definition import llm
+from crewai import Crew, Task, Agent, tools
 
+# Agent that supports GitHub agent.
+github_agent = Agent(
+    role='',
+    description='',
+    backstory='',
+    verbose=True,
+    LLM=llm
+)
 
-# Loading api credential from the .env files.
-load_dotenv()
-
-# definition of LLM --> gemini/gemini-2.5-flash
-llm = LLM(model="gemini/gemini-2.5-flash",
-          temperature=0.1)
+github_task = Task(
+    name='',
+    description='',
+    agent=github_agent,
+    verbose=True
+)
