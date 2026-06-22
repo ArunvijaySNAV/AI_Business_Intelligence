@@ -1,5 +1,6 @@
-from crewai import Agent, Task, Crew
-from crewai_tools import SerperDevTool, ScrapeWebsiteTool
+from crewai import Agent, Task
+from crewai_tools import SerperDevTool
+from agents.LLM_definition import llm
 from app import user_input, country, n_result_search
 
 
@@ -10,5 +11,18 @@ search_tool = SerperDevTool(
     n_results=n_result_search
 )
 
-# Creating the webscraper for the scraping the web.
-scrape_tool = ScrapeWebsiteTool(website_url=)
+# agent
+web_agent = Agent(
+    role='',
+    description='',
+    backstory='',
+    verbose=True,
+    LLM = llm
+)
+
+# Task
+web_task = Task(
+    name='',
+    description='',
+    expected_output=''
+)
